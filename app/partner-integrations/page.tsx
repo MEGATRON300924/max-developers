@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { AppWindow, ArrowRight, Building2, CheckCircle2, Copy, ExternalLink, KeyRound, LoaderCircle, RefreshCw, ShieldCheck, X, RotateCw } from "lucide-react";
+import AgentSetupPrompt from "../components/agent-setup-prompt";
 
 type Business = {
   id: string;
@@ -183,6 +184,7 @@ export default function PartnerIntegrationsPage() {
             <span className="status" style={{color:statusColor(application.status),whiteSpace:"nowrap"}}>{statusLabel(application.status)}</span>
           </div>)}</div>}
         </section>
+        <AgentSetupPrompt />
         <div className="footer"><Link href="/dashboard">← Back to developer dashboard</Link></div>
       </main>
     </div>
