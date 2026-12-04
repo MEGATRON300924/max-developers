@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { authFetchPath } from "../../../../../../lib/auth-session";
+import { authFetchPath } from "../../../../../lib/auth-session";
 
 export const dynamic = "force-dynamic";
 
