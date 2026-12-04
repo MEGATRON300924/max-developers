@@ -344,3 +344,16 @@ a { color:inherit; text-decoration:none; } button,input,textarea { font:inherit;
   .auth-page-max .auth-card-max { padding:30px 22px 25px; }
   .auth-page-max .auth-create { align-items:flex-start; flex-direction:column; gap:10px; }
 }
+
+/* MAX Partner Portal */
+.form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.field-label input,.field-label select,.field-label textarea { display:block; width:100%; margin-top:7px; min-height:42px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text); font:inherit; font-size:12px; outline:none; }
+.field-label textarea { min-height:88px; resize:vertical; }
+.modal-backdrop { position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(9,15,30,.62); }
+.modal { width:min(100%,620px); max-height:90vh; overflow:auto; padding:22px; border:1px solid var(--border); border-radius:20px; background:var(--surface); box-shadow:0 24px 80px rgba(0,0,0,.25); }
+.modal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:12px; }
+.modal-head h2 { margin:6px 0 0; font-size:19px; font-weight:750; }
+.secret-row { display:grid; gap:6px; margin-top:12px; padding:12px; border:1px solid var(--border); border-radius:11px; background:var(--surface-soft); }
+.secret-row span { color:var(--muted); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+.secret-row code { display:block; overflow-wrap:anywhere; color:var(--text); font-size:11px; }
+@media (max-width:720px) { .form-grid { grid-template-columns:1fr; } }
