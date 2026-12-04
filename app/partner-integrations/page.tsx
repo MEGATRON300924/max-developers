@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { AppWindow, ArrowRight, Building2, CheckCircle2, Copy, ExternalLink, KeyRound, LoaderCircle, RefreshCw, ShieldCheck, X, RotateCw } from "lucide-react";
 
 type Business = {
@@ -91,7 +91,7 @@ export default function PartnerIntegrationsPage() {
   const eligibleBusinesses = businesses.filter((item) => item.status === "ACTIVE" && item.verificationStatus === "VERIFIED");
   const toggleScope = (scope: string, checked: boolean) => setRequestedScopes((current) => checked ? [...current, scope] : current.filter((item) => item !== scope));
 
-  async function submitApplication(event: React.FormEvent<HTMLFormElement>) {
+  async function submitApplication(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!businessId || requestedScopes.length === 0) return;
     setSaving(true); setError(""); setNotice("");
