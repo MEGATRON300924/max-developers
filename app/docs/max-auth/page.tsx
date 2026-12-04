@@ -55,7 +55,7 @@ export default function MaxAuthDocsPage() {
               <Code>{`MAX Developers → partner application → MAX Auth owner review
 Customer → partner website → MAX Auth consent → linked MAX identity
 MAX Webchat → MAX Backend → approved partner connector → customer's resources`}</Code>
-              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}><a className="secondary" href="https://auth.max-ai.name.ng" target="_blank" rel="noreferrer">Open MAX Auth <ExternalLink size={13}/></a><a className="secondary" href="https://developers.max-ai.name.ng/documentation">API overview <ArrowRight size={13}/></a></div>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}><a className="secondary" href="https://api.max-ai.name.ng" target="_blank" rel="noreferrer">Open MAX Auth <ExternalLink size={13}/></a><a className="secondary" href="https://developers.max-ai.name.ng/documentation">API overview <ArrowRight size={13}/></a></div>
             </Section>
             <Section id="oauth" number="02 · AUTHENTICATION" title="OAuth 2.0 and OpenID Connect">
               <P>MAX Auth supports the Authorization Code flow with S256 PKCE. Use an exact registered redirect URI and a cryptographically random state value. Public clients must use PKCE. Confidential clients must keep their client secret on the server and authenticate token requests as documented by the registered client configuration.</P>
@@ -107,21 +107,29 @@ Never:
 - commit .env files or credentials`}</Code>
             </Section>
             <Section id="account-linking" number="06 · ACCOUNT LINKING" title="Link a customer account to a company">
-              <P>For a company integration, the company must identify the customer in its own system and establish an explicit MAX account link through the approved consent flow. Store the resulting association server-side, scoped to the company integration. The customer must be able to see and revoke the connection.</P>
-              <P>Never accept a user ID, business ID, partner ID, hosting account ID, or server ID supplied by a browser as proof of ownership. Resolve and verify those identifiers from authenticated server-side records on every request.</P>
+              <P>A partner must be approved before it can link customer accounts. Approval provisions a confidential MAX OAuth client and a separate partner API credential. The OAuth client handles customer sign-in and consent; the partner credential authenticates partner-server-to-MAX requests.</P>
+              <P>Start the customer flow on the partner website with Authorization Code + S256 PKCE, exact redirect URI, and cryptographically random state. Request the approved hosting scopes the integration actually needs. The customer reviews those permissions on the MAX Auth consent screen.</P>
+              <Code>{`POST ${authBase}/partner-integrations/partner/account-links
+x-max-partner-client-id: YOUR_PARTNER_CLIENT_ID
+x-max-partner-client-secret: YOUR_PARTNER_CLIENT_SECRET
+Authorization: Bearer CUSTOMER_MAX_ACCESS_TOKEN
+Content-Type: application/json
+
+{
+  "partnerCustomerId": "provider-internal-customer-id",
+  "externalAccountId": "optional-provider-account-reference"
+}`}</Code>
+              <P>The access token must have been issued to that partner's approved OAuth client. MAX Auth records the verified MAX user, partner customer ID, and scopes actually consented to. Never accept a user ID or customer ID from a browser as proof of ownership.</P>
+              <P>Partners can unlink an account with <strong>DELETE /partner-integrations/partner/account-links/{'{partnerCustomerId}'}</strong>. MAX users can inspect their active connections with <strong>GET /partner-integrations/account-links</strong> and disconnect a partner with <strong>DELETE /partner-integrations/account-links/{'{linkId}'}</strong>. Disconnecting revokes that partner's OAuth consent and active account links.</P>
             </Section>
             <Section id="partners" number="07 · PARTNER INTEGRATIONS" title="Build a MAX partner integration">
-              <P>MAX partner integrations allow approved companies to connect their products and services to the MAX ecosystem. The intended workflow is: register a verified MAX Business, submit a partner application in MAX Developers, request only the scopes needed, wait for platform-owner review, and configure the approved integration using its own credentials.</P>
-              <P>For hosting providers, the customer links their hosting account on the provider's website. They then use the normal MAX Webchat to ask MAX to inspect or manage the linked server. MAX Backend resolves the verified partner link and resource, checks the hosting plan and approved scopes, and calls the provider connector. The AI model must never receive raw panel credentials.</P>
-              <Code>{`Customer request in MAX Webchat
-  → identify linked hosting account
-  → inspect eligible servers (read-only)
-  → explain proposed changes
-  → request explicit confirmation
-  → execute only approved scoped operation
-  → verify result and write audit event`}</Code>
-              <P>Write actions, plugin installation, configuration edits, restarts, and destructive operations require explicit confirmation. Never expose unrestricted shell execution or a hosting panel master token to the model.</P>
-              <P>Partner-specific technical contracts are published in the <Link href="/docs/partner-integrations" style={{ color: "var(--blue)" }}>MAX Partner Integration Guide</Link>.</P>
+              <P>Submit a verified MAX Business through <strong>POST /partner-integrations/applications</strong>. Include an HTTPS company website, exact HTTPS OAuth callback, HTTPS connector API base URL, description, and requested permissions. A primary platform-owner review approves only a subset of requested scopes.</P>
+              <P>Partner server authentication uses <strong>x-max-partner-client-id</strong> and <strong>x-max-partner-client-secret</strong>. Check the connection with <strong>GET /partner-integrations/partner/identity</strong>. Rotate the API credential with <strong>POST /partner-integrations/applications/{'{applicationId}'}/credentials/rotate</strong> and the OAuth secret with <strong>POST /partner-integrations/applications/{'{applicationId}'}/oauth/rotate</strong>. Both new secrets are returned once; OAuth rotation revokes existing tokens and authorization codes for that client.</P>
+              <P>Hosting permissions are individually scoped: <strong>hosting.servers.read</strong>, <strong>hosting.console.read</strong>, <strong>hosting.files.read</strong>, <strong>hosting.plugins.install</strong>, <strong>hosting.config.write</strong>, <strong>hosting.server.control</strong>, and <strong>hosting.knowledge.write</strong>. These scopes are available only to an approved partner OAuth client, and MAX checks both partner approval and the customer's actual consent before issuing an operation token.</P>
+              <P>For each server operation, MAX Backend requests a 60-second connector JWT from MAX Auth. Your connector must verify the signature using <strong>https://auth.max-ai.name.ng/.well-known/jwks.json</strong>, then validate issuer, audience (your MAX Business ID), key ID, expiry, unique token ID/replay, customer ID, linked account, resource ID, operation and scope. Your connector must independently confirm that the requested server belongs to that provider customer.</P>
+              <P>Implement the reviewed connector base URL with these routes: <strong>GET /servers</strong>, <strong>GET /servers/{'{resourceId}'}</strong>, <strong>GET /servers/{'{resourceId}'}/console</strong>, <strong>GET /servers/{'{resourceId}'}/files</strong>, <strong>GET /servers/{'{resourceId}'}/files/read</strong>, <strong>POST /servers/{'{resourceId}'}/plugins/install</strong>, <strong>PUT /servers/{'{resourceId}'}/config</strong>, and <strong>POST /servers/{'{resourceId}'}/actions</strong>. Return JSON and use a stable error shape with an error code and safe message.</P>
+              <P>For hosting providers, the customer links their hosting account on the provider's website. They then use the normal MAX Webchat to ask MAX to inspect or manage the linked server. The AI model must never receive raw panel credentials.</P>
+              <P>Write actions, plugin installation, configuration edits, restarts, and destructive operations require explicit confirmation. Never expose unrestricted shell execution or a hosting panel master token to the model. Partner-specific implementation details are in the <Link href="/docs/partner-integrations" style={{ color: "var(--blue)" }}>MAX Partner Integration Guide</Link> and <Link href="/docs/hosting-tools-webchat" style={{ color: "var(--blue)" }}>Hosting Tools Guide</Link>.</P>
             </Section>
             <Section id="security" number="08 · SECURITY" title="Production security checklist">
               <ul style={{ paddingLeft: 20, color: "var(--muted)", fontSize: 13, lineHeight: 1.9 }}>

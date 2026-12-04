@@ -5,6 +5,7 @@ import { Check, Copy, Sparkles } from "lucide-react";
 
 const docsUrl = "https://developers.max-ai.name.ng/docs/max-auth";
 const rawDocsUrl = "https://developers.max-ai.name.ng/docs/max-auth.md";
+const githubRawDocsUrl = "https://raw.githubusercontent.com/MEGATRON300924/max-developers/main/public/docs/max-auth.md";
 const llmsUrl = "https://developers.max-ai.name.ng/llms.txt";
 const partnerDocsUrl = "https://developers.max-ai.name.ng/docs/partner-integrations";
 const hostingDocsUrl = "https://developers.max-ai.name.ng/docs/hosting-tools-webchat";
@@ -27,11 +28,15 @@ COMPANY
 REQUIRED DOCUMENTATION — READ BEFORE WRITING CODE
 1. Human-readable MAX Auth guide: ${docsUrl}
 2. Markdown source (preferred for coding agents): ${rawDocsUrl}
-3. MAX developer documentation index: ${llmsUrl}
-4. MAX Auth service: https://auth.max-ai.name.ng
-7. MAX Developers: https://developers.max-ai.name.ng
+3. GitHub raw Markdown fallback: ${githubRawDocsUrl}
+4. MAX developer documentation index: ${llmsUrl}
+5. Partner integrations guide: ${partnerDocsUrl}
+6. Hosting tools in normal MAX Webchat: ${hostingDocsUrl}
+7. MAX Auth account portal: https://api.max-ai.name.ng
+8. MAX Auth API: https://auth.max-ai.name.ng/api/v1
+9. MAX Developers: https://developers.max-ai.name.ng
 
-First, fetch and read the documentation URLs directly. Do not rely on this prompt alone, prior model knowledge, or guessed endpoints. If a URL cannot be fetched, report the exact URL and retrieval error, then try the Markdown source and llms.txt. Do not invent API routes, OAuth scopes, SDK methods, environment variables, or response shapes. Treat the published docs as the integration contract and flag any inconsistency you discover.
+First, fetch and read the documentation URLs directly. Do not rely on this prompt alone, prior model knowledge, or guessed endpoints. If a URL cannot be fetched, report the exact URL and retrieval error, then try the GitHub raw Markdown fallback and llms.txt. Do not invent API routes, OAuth scopes, SDK methods, environment variables, or response shapes. Treat the published docs as the integration contract and flag any inconsistency you discover.
 
 IMPLEMENTATION REQUIREMENTS
 - Inspect the existing repository and identify its framework, runtime, authentication/session design, deployment platform, and test commands before changing files.
