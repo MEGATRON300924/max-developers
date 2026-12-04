@@ -44,7 +44,7 @@ function statusLabel(status: Application["status"]) {
   return ({ PENDING: "Awaiting review", APPROVED: "Approved", REJECTED: "Rejected", SUSPENDED: "Suspended" })[status];
 }
 function statusColor(status: Application["status"]) {
-  return status === "APPROVED" ? "var(--green)" : status === "PENDING" ? "var(--amber)" : status === "REJECTED" ? "var(--red)" : "var(--muted)";
+  return status === "APPROVED" ? "var(--success)" : status === "PENDING" ? "var(--warning)" : status === "REJECTED" ? "var(--danger)" : "var(--muted)";
 }
 
 export default function PartnerIntegrationsPage() {
@@ -165,12 +165,12 @@ export default function PartnerIntegrationsPage() {
               <label className="field-label">Integration description<textarea required minLength={20} maxLength={2000} rows={3} value={description} onChange={(e)=>setDescription(e.target.value)} placeholder="Explain what your integration does and how customers will use MAX."/></label>
             </div>
             <div><div className="field-label" style={{marginBottom:9}}>Requested permissions</div><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:9}}>{scopes.map(([scope,label])=><label key={scope} className="scope-option"><input type="checkbox" checked={requestedScopes.includes(scope)} onChange={(e)=>toggleScope(scope,e.target.checked)}/><span><strong>{scope}</strong><small>{label}</small></span></label>)}</div></div>
-            <div style={{display:"flex",justifyContent:"flex-end"}}><button className="primary" type="submit" disabled={saving || !integrationName.trim() || !websiteUrl.startsWith("https://") || !callbackUrl.startsWith("https://") || requestedScopes.length===0}>{saving ? <><LoaderCircle className="spin" size={15}/> Submitting…</> : <>Submit for review <ArrowRight size={15}/></>}</button></div>
+            <div style={{display:"flex",justifyContent:"flex-end"}}><button className="primary" type="submit" disabled={saving || !integrationName.trim() || !websiteUrl.startsWith("https://") || !callbackUrl.startsWith("https://") || requestedScopes.length===0}>{saving ? <><LoaderCircle className="animate-spin" size={15}/> Submitting…</> : <>Submit for review <ArrowRight size={15}/></>}</button></div>
           </form>}
         </section>
 
         <section style={{marginTop:28}}><div className="section-head"><div><div className="eyebrow">YOUR PARTNERSHIPS</div><h2 className="section-title">Partner applications</h2><p className="section-desc">Track review status and manage issued credentials.</p></div></div>
-          {loading && applications.length===0 ? <section className="card" style={{padding:24}}><LoaderCircle className="spin" size={18}/></section> : applications.length===0 ? <section className="card" style={{padding:30,textAlign:"center"}}><Building2 size={26} style={{margin:"0 auto 10px"}}/><strong>No partner applications</strong><p className="card-desc" style={{marginTop:6}}>Your company's applications will appear here.</p></section> : <div className="card list">{applications.map((application)=><div className="list-row" key={application.id} style={{alignItems:"flex-start"}}>
+          {loading && applications.length===0 ? <section className="card" style={{padding:24}}><LoaderCircle className="animate-spin" size={18}/></section> : applications.length===0 ? <section className="card" style={{padding:30,textAlign:"center"}}><Building2 size={26} style={{margin:"0 auto 10px"}}/><strong>No partner applications</strong><p className="card-desc" style={{marginTop:6}}>Your company's applications will appear here.</p></section> : <div className="card list">{applications.map((application)=><div className="list-row" key={application.id} style={{alignItems:"flex-start"}}>
             <div className="icon-box"><Building2 size={19}/></div>
             <div className="row-main" style={{minWidth:0}}><div className="row-title">{application.integrationName}</div><div className="row-sub">{application.business.displayName} · {application.status === "APPROVED" ? "Production access granted" : application.status === "PENDING" ? "Waiting for MAX review" : application.status === "REJECTED" ? "Review declined" : "Integration suspended"}</div><div className="row-sub" style={{marginTop:6}}>Requested: {application.requestedScopes.join(", ")}</div>{application.approvedScopes.length>0 ? <div className="row-sub">Approved: {application.approvedScopes.join(", ")}</div> : null}{application.reviewNote ? <div className="row-sub">Review note: {application.reviewNote}</div> : null}
               {application.oauthClient?.clientId ? <div className="row-sub" style={{fontFamily:"monospace",marginTop:7}}>OAuth client: {application.oauthClient.clientId}</div> : null}
