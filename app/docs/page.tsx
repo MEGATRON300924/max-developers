@@ -25,6 +25,10 @@ export default function DocsPage() {
     <div className="main">
       <header className="topbar"><div className="breadcrumb">Documentation / Website integration</div><Link href="/applications" className="secondary" style={{ padding: "8px 12px" }}>Your applications <ArrowRight size={13}/></Link></header>
       <main className="content">
+        <div className="card" style={{ marginTop: 20, display: "grid", gap: 12 }}>
+          <div><strong>Explore the full MAX developer documentation</strong><p className="card-desc" style={{ whiteSpace: "normal" }}>Dedicated guides for MAX Auth, partner onboarding, and hosting integrations are public and readable without signing in.</p></div>
+          <div style={{ display: "flex", gap: 9, flexWrap: "wrap" }}><Link className="secondary" href="/docs/max-auth">MAX Auth guide <ArrowRight size={13}/></Link><Link className="secondary" href="/docs/partner-integrations">Partner integrations <ArrowRight size={13}/></Link><Link className="secondary" href="/docs/hosting-tools-webchat">Hosting tools <ArrowRight size={13}/></Link><a className="secondary" href="/llms.txt">AI docs index <ArrowRight size={13}/></a></div>
+        </div>
         <div className="eyebrow">MAX AUTH · DEVELOPER GUIDE</div><h1>Integrate MAX Auth into your website</h1>
         <p className="lead">A practical guide to registering a website, configuring OAuth, writing the sign-in and callback routes, creating reusable integration scripts, and using the authenticated MAX Account in your app.</p>
         <div className="notice" style={{ marginTop: 22 }}><ShieldCheck size={18}/><div><strong>Use the supported integration pattern</strong><p>MAX Auth currently exposes OAuth 2.0 and OpenID Connect endpoints. This guide documents the real endpoints and a server-side web flow; it does not assume that an official hosted JavaScript SDK already exists. Keep code exchange, client secrets, and tokens on your server.</p></div></div>
