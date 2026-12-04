@@ -19,6 +19,7 @@ type Application = {
   integrationName: string;
   websiteUrl: string;
   callbackUrl: string | null;
+  connectorBaseUrl: string | null;
   description: string;
   requestedScopes: string[];
   approvedScopes: string[];
@@ -59,6 +60,7 @@ export default function PartnerIntegrationsPage() {
   const [integrationName, setIntegrationName] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState("");
   const [callbackUrl, setCallbackUrl] = useState("");
+  const [connectorBaseUrl, setConnectorBaseUrl] = useState("");
   const [description, setDescription] = useState("");
   const [requestedScopes, setRequestedScopes] = useState<string[]>(["hosting.servers.read"]);
   const [oneTime, setOneTime] = useState<OneTimeSecret | null>(null);
@@ -98,12 +100,12 @@ export default function PartnerIntegrationsPage() {
     try {
       const response = await fetch("/api/partner-integrations", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ businessId, integrationName, websiteUrl, callbackUrl, description, requestedScopes })
+        body: JSON.stringify({ businessId, integrationName, websiteUrl, callbackUrl, connectorBaseUrl, description, requestedScopes })
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || data.error?.message || "Unable to submit partner application.");
       setNotice("Your partner application has been submitted for MAX review.");
-      setIntegrationName(""); setWebsiteUrl(""); setCallbackUrl(""); setDescription(""); setRequestedScopes(["hosting.servers.read"]);
+      setIntegrationName(""); setWebsiteUrl(""); setCallbackUrl(""); setConnectorBaseUrl(""); setDescription(""); setRequestedScopes(["hosting.servers.read"]);
       await load();
     } catch (err) { setError(err instanceof Error ? err.message : "Unable to submit partner application."); }
     finally { setSaving(false); }
@@ -162,17 +164,18 @@ export default function PartnerIntegrationsPage() {
               <label className="field-label">Integration name<input required minLength={2} maxLength={120} value={integrationName} onChange={(e)=>setIntegrationName(e.target.value)} placeholder="e.g. VyraniumCloud"/></label>
               <label className="field-label">Company website<input required type="url" value={websiteUrl} onChange={(e)=>setWebsiteUrl(e.target.value)} placeholder="https://company.example"/></label>
               <label className="field-label">OAuth callback URL<input required type="url" value={callbackUrl} onChange={(e)=>setCallbackUrl(e.target.value)} placeholder="https://company.example/auth/max/callback"/></label>
+              <label className="field-label">Connector API base URL<input required type="url" value={connectorBaseUrl} onChange={(e)=>setConnectorBaseUrl(e.target.value)} placeholder="https://api.company.example/max/v1"/></label>
               <label className="field-label">Integration description<textarea required minLength={20} maxLength={2000} rows={3} value={description} onChange={(e)=>setDescription(e.target.value)} placeholder="Explain what your integration does and how customers will use MAX."/></label>
             </div>
             <div><div className="field-label" style={{marginBottom:9}}>Requested permissions</div><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:9}}>{scopes.map(([scope,label])=><label key={scope} className="scope-option"><input type="checkbox" checked={requestedScopes.includes(scope)} onChange={(e)=>toggleScope(scope,e.target.checked)}/><span><strong>{scope}</strong><small>{label}</small></span></label>)}</div></div>
-            <div style={{display:"flex",justifyContent:"flex-end"}}><button className="primary" type="submit" disabled={saving || !integrationName.trim() || !websiteUrl.startsWith("https://") || !callbackUrl.startsWith("https://") || requestedScopes.length===0}>{saving ? <><LoaderCircle className="animate-spin" size={15}/> Submitting…</> : <>Submit for review <ArrowRight size={15}/></>}</button></div>
+            <div style={{display:"flex",justifyContent:"flex-end"}}><button className="primary" type="submit" disabled={saving || !integrationName.trim() || !websiteUrl.startsWith("https://") || !callbackUrl.startsWith("https://") || !connectorBaseUrl.startsWith("https://") || requestedScopes.length===0}>{saving ? <><LoaderCircle className="animate-spin" size={15}/> Submitting…</> : <>Submit for review <ArrowRight size={15}/></>}</button></div>
           </form>}
         </section>
 
         <section style={{marginTop:28}}><div className="section-head"><div><div className="eyebrow">YOUR PARTNERSHIPS</div><h2 className="section-title">Partner applications</h2><p className="section-desc">Track review status and manage issued credentials.</p></div></div>
           {loading && applications.length===0 ? <section className="card" style={{padding:24}}><LoaderCircle className="animate-spin" size={18}/></section> : applications.length===0 ? <section className="card" style={{padding:30,textAlign:"center"}}><Building2 size={26} style={{margin:"0 auto 10px"}}/><strong>No partner applications</strong><p className="card-desc" style={{marginTop:6}}>Your company's applications will appear here.</p></section> : <div className="card list">{applications.map((application)=><div className="list-row" key={application.id} style={{alignItems:"flex-start"}}>
             <div className="icon-box"><Building2 size={19}/></div>
-            <div className="row-main" style={{minWidth:0}}><div className="row-title">{application.integrationName}</div><div className="row-sub">{application.business.displayName} · {application.status === "APPROVED" ? "Production access granted" : application.status === "PENDING" ? "Waiting for MAX review" : application.status === "REJECTED" ? "Review declined" : "Integration suspended"}</div><div className="row-sub" style={{marginTop:6}}>Requested: {application.requestedScopes.join(", ")}</div>{application.approvedScopes.length>0 ? <div className="row-sub">Approved: {application.approvedScopes.join(", ")}</div> : null}{application.reviewNote ? <div className="row-sub">Review note: {application.reviewNote}</div> : null}
+            <div className="row-main" style={{minWidth:0}}><div className="row-title">{application.integrationName}</div><div className="row-sub">{application.business.displayName} · {application.status === "APPROVED" ? "Production access granted" : application.status === "PENDING" ? "Waiting for MAX review" : application.status === "REJECTED" ? "Review declined" : "Integration suspended"}</div><div className="row-sub">Connector: {application.connectorBaseUrl || "Not configured"}</div><div className="row-sub" style={{marginTop:6}}>Requested: {application.requestedScopes.join(", ")}</div>{application.approvedScopes.length>0 ? <div className="row-sub">Approved: {application.approvedScopes.join(", ")}</div> : null}{application.reviewNote ? <div className="row-sub">Review note: {application.reviewNote}</div> : null}
               {application.oauthClient?.clientId ? <div className="row-sub" style={{fontFamily:"monospace",marginTop:7}}>OAuth client: {application.oauthClient.clientId}</div> : null}
               {application.credentials?.filter((item)=>!item.revokedAt).map((item)=><div className="row-sub" key={item.id} style={{fontFamily:"monospace"}}>Partner client: {item.clientId}</div>)}
               {application.status==="APPROVED" ? <div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:12}}><button className="secondary" onClick={()=>void rotate(application,"partner")} disabled={busyId===application.id}><RotateCw size={13}/> Rotate partner credential</button><button className="secondary" onClick={()=>void rotate(application,"oauth")} disabled={busyId===application.id}><KeyRound size={13}/> Rotate OAuth secret</button></div> : null}
