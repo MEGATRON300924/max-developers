@@ -6,6 +6,8 @@ import { Check, Copy, Sparkles } from "lucide-react";
 const docsUrl = "https://developers.max-ai.name.ng/docs/max-auth";
 const rawDocsUrl = "https://developers.max-ai.name.ng/docs/max-auth.md";
 const llmsUrl = "https://developers.max-ai.name.ng/llms.txt";
+const partnerDocsUrl = "https://developers.max-ai.name.ng/docs/partner-integrations";
+const hostingDocsUrl = "https://developers.max-ai.name.ng/docs/hosting-tools-webchat";
 
 export default function AgentSetupPrompt() {
   const [company, setCompany] = useState("");
@@ -27,7 +29,7 @@ REQUIRED DOCUMENTATION — READ BEFORE WRITING CODE
 2. Markdown source (preferred for coding agents): ${rawDocsUrl}
 3. MAX developer documentation index: ${llmsUrl}
 4. MAX Auth service: https://auth.max-ai.name.ng
-5. MAX Developers: https://developers.max-ai.name.ng
+7. MAX Developers: https://developers.max-ai.name.ng
 
 First, fetch and read the documentation URLs directly. Do not rely on this prompt alone, prior model knowledge, or guessed endpoints. If a URL cannot be fetched, report the exact URL and retrieval error, then try the Markdown source and llms.txt. Do not invent API routes, OAuth scopes, SDK methods, environment variables, or response shapes. Treat the published docs as the integration contract and flag any inconsistency you discover.
 
@@ -44,7 +46,7 @@ IMPLEMENTATION REQUIREMENTS
 - If a capability is not yet documented as available, do not fake it; clearly identify the missing API or integration prerequisite.
 
 PARTNER / HOSTING INTEGRATIONS
-If the goal involves connecting a hosting provider, read the partner integration and hosting-tool documentation linked from the docs index. Use the approved partner onboarding and customer account-linking flow. Resolve partner, customer, server, plan and permissions on trusted servers; never trust client-supplied ownership identifiers. Keep panel credentials server-side. Require explicit confirmation before server writes, restarts, destructive actions, or plugin installation. Do not add arbitrary shell execution or unrestricted panel access.
+Read the partner integration and hosting-tool documentation when the company goal includes a partner or hosting integration. Use the approved partner onboarding and customer account-linking flow. Resolve partner, customer, server, plan and permissions on trusted servers; never trust client-supplied ownership identifiers. Keep panel credentials server-side. Require explicit confirmation before server writes, restarts, destructive actions, or plugin installation. Do not add arbitrary shell execution or unrestricted panel access.
 
 DELIVERABLES
 1. A concise architecture summary and data-flow diagram.
