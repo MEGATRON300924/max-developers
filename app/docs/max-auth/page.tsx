@@ -55,7 +55,7 @@ export default function MaxAuthDocsPage() {
               <Code>{`MAX Developers → partner application → MAX Auth owner review
 Customer → partner website → MAX Auth consent → linked MAX identity
 MAX Webchat → MAX Backend → approved partner connector → customer's resources`}</Code>
-              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}><a className="secondary" href="https://auth.max-ai.name.ng" target="_blank" rel="noreferrer">Open MAX Auth <ExternalLink size={13}/></a><a className="secondary" href="https://developers.max-ai.name.ng/documentation">API overview <ArrowRight size={13}/></a></div>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16 }}><a className="secondary" href="https://api.max-ai.name.ng" target="_blank" rel="noreferrer">Open MAX Auth <ExternalLink size={13}/></a><a className="secondary" href="https://developers.max-ai.name.ng/documentation">API overview <ArrowRight size={13}/></a></div>
             </Section>
             <Section id="oauth" number="02 · AUTHENTICATION" title="OAuth 2.0 and OpenID Connect">
               <P>MAX Auth supports the Authorization Code flow with S256 PKCE. Use an exact registered redirect URI and a cryptographically random state value. Public clients must use PKCE. Confidential clients must keep their client secret on the server and authenticate token requests as documented by the registered client configuration.</P>
