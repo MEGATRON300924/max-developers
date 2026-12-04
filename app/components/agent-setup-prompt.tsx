@@ -28,8 +28,11 @@ COMPANY
 REQUIRED DOCUMENTATION — READ BEFORE WRITING CODE
 1. Human-readable MAX Auth guide: ${docsUrl}
 2. Markdown source (preferred for coding agents): ${rawDocsUrl}
-3. MAX developer documentation index: ${llmsUrl}
-4. MAX Auth service: https://auth.max-ai.name.ng
+3. GitHub raw Markdown fallback: ${githubRawDocsUrl}
+4. MAX developer documentation index: ${llmsUrl}
+5. Partner integrations guide: ${partnerDocsUrl}
+6. Hosting tools in normal MAX Webchat: ${hostingDocsUrl}
+7. MAX Auth service: https://auth.max-ai.name.ng
 8. MAX Developers: https://developers.max-ai.name.ng
 
 First, fetch and read the documentation URLs directly. Do not rely on this prompt alone, prior model knowledge, or guessed endpoints. If a URL cannot be fetched, report the exact URL and retrieval error, then try the GitHub raw Markdown fallback and llms.txt. Do not invent API routes, OAuth scopes, SDK methods, environment variables, or response shapes. Treat the published docs as the integration contract and flag any inconsistency you discover.
