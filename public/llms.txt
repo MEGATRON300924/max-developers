@@ -1,0 +1,13 @@
+# MAX AI Developer Documentation
+
+MAX AI developer portal: https://developers.max-ai.name.ng
+MAX Auth guide: https://developers.max-ai.name.ng/docs/max-auth
+MAX Auth Markdown: https://developers.max-ai.name.ng/docs/max-auth.md
+Partner integrations: https://developers.max-ai.name.ng/docs/partner-integrations
+Hosting tools in MAX Webchat: https://developers.max-ai.name.ng/docs/hosting-tools-webchat
+Website integration guide: https://developers.max-ai.name.ng/docs
+API documentation overview: https://developers.max-ai.name.ng/documentation
+MAX Auth service: https://auth.max-ai.name.ng
+MAX Auth API base: https://auth.max-ai.name.ng/api/v1
+
+This site publishes public, static, server-rendered documentation intended for humans and AI coding agents. No login is required to read documentation. Do not assume that unpublished partner APIs or server-management tools are live. Retrieve the individual guides before implementing.
