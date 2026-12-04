@@ -2,7 +2,8 @@
 
 Canonical human-readable guide: https://developers.max-ai.name.ng/docs/max-auth
 Developer documentation index: https://developers.max-ai.name.ng/llms.txt
-MAX Auth service: https://auth.max-ai.name.ng
+MAX Auth account portal: https://api.max-ai.name.ng
+MAX Auth API service: https://auth.max-ai.name.ng/api/v1
 MAX Developers: https://developers.max-ai.name.ng
 
 ## Platform overview
