@@ -3,8 +3,11 @@
 MAX AI developer portal: https://developers.max-ai.name.ng
 MAX Auth guide: https://developers.max-ai.name.ng/docs/max-auth
 MAX Auth Markdown: https://developers.max-ai.name.ng/docs/max-auth.md
+MAX Auth GitHub raw Markdown fallback: https://raw.githubusercontent.com/MEGATRON300924/max-developers/main/public/docs/max-auth.md
 Partner integrations Markdown: https://developers.max-ai.name.ng/docs/partner-integrations.md
+Partner integrations GitHub raw fallback: https://raw.githubusercontent.com/MEGATRON300924/max-developers/main/public/docs/partner-integrations.md
 Hosting tools Markdown: https://developers.max-ai.name.ng/docs/hosting-tools-webchat.md
+Hosting tools GitHub raw fallback: https://raw.githubusercontent.com/MEGATRON300924/max-developers/main/public/docs/hosting-tools-webchat.md
 Partner integrations: https://developers.max-ai.name.ng/docs/partner-integrations
 Hosting tools in MAX Webchat: https://developers.max-ai.name.ng/docs/hosting-tools-webchat
 Website integration guide: https://developers.max-ai.name.ng/docs
