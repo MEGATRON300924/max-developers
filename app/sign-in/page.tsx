@@ -1,5 +1,6 @@
 import { MAX_AUTH_FRONTEND_URL, MAX_DEVELOPERS_URL } from "../../lib/max-auth-config";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 
 const errors: Record<string, string> = {
@@ -25,6 +26,9 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   const requestId = params.request_id && /^[A-Za-z0-9._:-]{1,100}$/.test(params.request_id) ? params.request_id : null;
   const next = params.next && params.next.startsWith("/") && !params.next.startsWith("//") && !params.next.includes("\\") ? params.next : "/dashboard";
   const signInHref = `/auth/start?next=${encodeURIComponent(next)}`;
+  // Avoid an extra MAX Developers sign-in interstitial. OAuth handles both
+  // fresh sign-in and silent reuse of an existing MAX Auth browser session.
+  if (!error) redirect(signInHref);
       const authFrontend = MAX_AUTH_FRONTEND_URL;
   const returnTo = `${MAX_DEVELOPERS_URL}/sign-in?next=%2Fdashboard`;
   const signUpHref = `${authFrontend}/create-account?returnTo=${encodeURIComponent(returnTo)}`;
