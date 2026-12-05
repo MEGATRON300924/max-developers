@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { AppWindow, ArrowUpRight, CheckCircle2, ChevronRight, ExternalLink, FileKey2, Gauge, ShieldCheck, SlidersHorizontal, Webhook } from "lucide-react";
+import { redirect } from "next/navigation";
+import { AppWindow, Boxes, ArrowUpRight, CheckCircle2, ChevronRight, ExternalLink, FileKey2, Gauge, ShieldCheck, SlidersHorizontal, Webhook } from "lucide-react";
 import { getMaxUser } from "../lib/auth";
 import { authFetch } from "../../lib/auth-session";
 import UsageCard from "../components/usage-card";
