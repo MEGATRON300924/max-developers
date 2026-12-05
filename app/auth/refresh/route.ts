@@ -49,8 +49,10 @@ export async function GET(request: Request) {
   }
 
   if (!refreshToken) {
-    const response = NextResponse.redirect(new URL(`/sign-in?next=${encodeURIComponent(next)}`, request.url));
-    return clearSession(response);
+    // No Developers-local OAuth token yet. Start the MAX Auth authorization
+    // flow instead of showing a second sign-in screen. MAX Auth can reuse the
+    // existing first-party session on its own origin and return here.
+    return NextResponse.redirect(new URL(`/auth/start?next=${encodeURIComponent(next)}`, request.url));
   }
 
   try {
@@ -79,7 +81,9 @@ export async function GET(request: Request) {
     }
     return response;
   } catch {
-    const response = NextResponse.redirect(new URL(`/sign-in?next=${encodeURIComponent(next)}&error=session_expired`, request.url));
+    // The MAX Auth refresh token is no longer valid. Restart OAuth; if the
+    // MAX Account session is still active, the authorization page can reuse it.
+    const response = NextResponse.redirect(new URL(`/auth/start?next=${encodeURIComponent(next)}`, request.url));
     return clearSession(response);
   }
 }
